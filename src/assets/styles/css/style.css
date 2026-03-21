@@ -1,0 +1,33 @@
+:root {
+  --mainColor:#DBAD52;
+  --secondaryColor:#DBAD52;
+}
+:root[data-theme=dark] {
+  --mainColor:#050500;
+  --secondaryColor:#000000;
+}
+:root {
+  --font-family-main: "blabla";
+  --font-family-headers: "blabla";
+  --font-family-headers2: "blabla";
+  --font-family-cta: "blabla";
+  --font-size-main:"blbla";
+  --font-size-headers:"blbla";
+  --font-size-headers2:"blbla";
+  --animation-fast: "to implement";
+  --animation-medium: "to implement";
+  --animation-slow: "to implement";
+}
+
+html {
+  min-height: 100dvh;
+  height: 100%;
+}
+
+* {
+  position: absolute;
+  left: px;
+  top: px;
+  right: px;
+  bottom: px;
+}

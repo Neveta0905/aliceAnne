@@ -1,0 +1,123 @@
+$breakpoints: (
+  phone: 480px,
+  tablet: 768px,
+  desktop: 1024px
+);
+
+@mixin respond($device) {
+  @if map-has-key($breakpoints, $device) {
+    @media (min-width: map-get($breakpoints, $device)) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$device}` non défini.";
+  }
+}
+:root{
+  // colors
+  --mainColor:#DBAD52;
+  --secondaryColor:#DBAD52;
+  
+  // Theming overwrites
+  &[data-theme="dark"]{
+    --mainColor:#050500;
+    --secondaryColor:#000000;
+  }
+  
+
+  // Typo
+  --font-family-main: "blabla";
+  --font-family-headers: "blabla";
+  --font-family-headers2: "blabla";
+  --font-family-cta: "blabla";
+  --font-size-main:"blbla";
+  --font-size-headers:"blbla";
+  --font-size-headers2:"blbla";
+
+  // shadows
+
+  // animation
+  --animation-fast: "to implement";
+  --animation-medium: "to implement";
+  --animation-slow: "to implement";
+}
+
+
+html{
+  min-height: 100dvh;
+  height: 100%;
+}
+
+
+
+
+@mixin spacings($margins,$padding){
+  margin: $margins + px;
+  padding: $padding + px;
+}
+
+@mixin position($pos:"absolute",$l:null,$t:null,$r:null,$b:null){
+  position: $pos;
+  left: $l + px;
+  top: $t + px;
+  right: $r + px;
+  bottom: $b + px;
+}
+
+@mixin flex($direction:colomn,$flex:1){
+    display: flex;
+    flex-direction: $direction;
+    flex:$flex
+}
+
+@mixin sizes($h:100%){
+  height: $h;
+  width: $w;
+  min-height: $mh;
+  min-width: $mw;
+  max-height: $Mh;
+  max-width: $Mw;
+}
+
+@mixin basicSize($h,$w){
+  height: $h;
+  width: $w;
+}
+@mixin minSize($h,$w){
+  min-height: $h;
+  min-width: $w;
+}
+@mixin maxSize($h,$w){
+  max-height: $h;
+  max-width: $w;
+}
+
+@mixin display{
+
+}
+
+@mixin font(){}
+@mixin colors(){
+  background-color: #000000;
+  color: #000000;
+}
+
+@mixin borders(){
+  border-radius: 0;
+  border-color: 0;
+  box-shadow: 0;
+}
+
+@mixin animation(){
+  transition: 0;
+  transform: 0;
+}
+
+@mixin interaction(){
+  cursor: pointer;
+  animation: 0;
+  hover:0
+}
+*{
+  @include position(absolute)
+}
