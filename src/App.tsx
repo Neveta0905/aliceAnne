@@ -1,12 +1,11 @@
 import React, { ReactElement } from 'react';
-import logo from './logo.svg';
 import './App.css';
 import './assets/styles/css/style.css'
 
 function App() {
   return (
     <div className="App">
-      <p>hey salut les loosers</p>
+      <AboutPage/>
     </div>
   );
 }
@@ -30,7 +29,7 @@ const Logo = ():ReactElement =>{
   )
 }
 
-const Header = ():ReactElement =>{
+const Banner = ():ReactElement =>{
   return(
     <header>
       <Logo/>
@@ -45,6 +44,14 @@ const Footer = ():ReactElement => {
   )
 }
 
+const LandingPage = ():ReactElement => {
+  return(
+    <>
+      <Banner/>
+      <Hero/>
+    </>
+  )
+}
 const Hero = ():ReactElement => {
   return (
     <section>
@@ -62,27 +69,58 @@ const Hero = ():ReactElement => {
   )
 }
 
-const About = ():ReactElement => {
-  return(<></>)
+const AboutPage = ():ReactElement => {
+  return(
+    <>
+      <Banner/>
+      <main>
+        <div className="creatrice">
+          <img src="photo" alt="" />
+          <div className="portrait"></div>
+        </div>
+        <div className="story">
+          <p>BLabla BLA</p>
+        </div>
+      </main>
+    </>
+  )
 }
 
-const Gallery = ():ReactElement => {
-  return(<></>)
+const GalleryPage = ():ReactElement => {
+  return(
+    <>
+      <Banner/>
+      <main className='gridPhoto'></main> 
+    </>
+  )
 }
 
-const Story = ():ReactElement => {
-  return(<></>)
+const notFoundPage = ():ReactElement => {
+  return(
+  <>
+    <Banner/>
+    <main>
+      <p>Oops ! Page Introuvable</p>
+    </main>
+  </>)
 }
 
-const Socials = ():ReactElement => {
-  return(<></>)
+const ContactPage = ():ReactElement => {
+  return(
+    <>
+      <Banner/>
+      <main className='socials'></main>  
+    </>
+  )
 }
 
-const Contact = ():ReactElement => {
-  return(<></>)
+const LegalPage = ():ReactElement => {
+  return(
+    <>
+      <Banner/>
+      <main className='legalInfos'></main>
+    </>
+  )
 }
 
-const AskForm = ():ReactElement => {
-  return(<></>)
-}
 export default App;

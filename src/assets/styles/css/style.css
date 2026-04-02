@@ -19,7 +19,7 @@
   --animation-slow: "to implement";
 }
 
-html {
+html, body {
   min-height: 100dvh;
   height: 100%;
 }
