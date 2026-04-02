@@ -1,11 +1,12 @@
 import React, { ReactElement } from 'react';
 import './App.css';
 import './assets/styles/css/style.css'
+import './assets/styles/css/landing.css'
 
 function App() {
   return (
     <div className="App">
-      <AboutPage/>
+      <LandingPage/>
     </div>
   );
 }
@@ -16,7 +17,7 @@ const Nav = ():ReactElement =>{
       <ul>
         <li>Accueil</li>
         <li>Réalisation</li>
-        <li>Preastations</li>
+        <li>Prestations</li>
         <li>Contact</li>
       </ul>
     </nav>
@@ -25,7 +26,7 @@ const Nav = ():ReactElement =>{
 
 const Logo = ():ReactElement =>{
   return(
-    <img src="" alt="" />
+    <img src="logo.jpg" alt="" className='logo' />
   )
 }
 

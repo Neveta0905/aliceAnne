@@ -21,13 +21,11 @@
 
 html, body {
   min-height: 100dvh;
+  min-width: 100dvw;
   height: 100%;
+  width: 100%;
 }
 
-* {
-  position: absolute;
-  left: px;
-  top: px;
-  right: px;
-  bottom: px;
+li {
+  list-style: none;
 }
