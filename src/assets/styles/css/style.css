@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Poppins:wght@500;700&family=Playfair+Display:wght@600&display=swap");
 :root {
   --mainColor:#DBAD52;
   --secondaryColor:#DBAD52;
@@ -7,11 +8,12 @@
   --secondaryColor:#000000;
 }
 :root {
-  --font-family-main: "blabla";
-  --font-family-headers: "blabla";
-  --font-family-headers2: "blabla";
+  --font-family-main: 'Roboto', sans-serif;
+  --font-family-headers: 'Poppins', sans-serif;
+  --font-family-headers2: 'Playfair', sans-serif;
   --font-family-cta: "blabla";
   --font-size-main:"blbla";
+  --font-size-nav:clamp(1.5rem, 3vw, 2rem);
   --font-size-headers:"blbla";
   --font-size-headers2:"blbla";
   --animation-fast: "to implement";
@@ -19,11 +21,17 @@
   --animation-slow: "to implement";
 }
 
-html, body {
+html, body, #root, .App {
   min-height: 100dvh;
   min-width: 100dvw;
   height: 100%;
   width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-family-main);
+}
+
+ul {
+  all: unset;
 }
 
 li {

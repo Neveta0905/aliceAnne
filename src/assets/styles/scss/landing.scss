@@ -1,8 +1,8 @@
 @use './style.scss';
-
+// banner
 header{
     @include style.flex(row,1);
-    @include style.sizes(200px)
+    // @include style.sizes(200px)
 }
 
 nav{
@@ -15,19 +15,44 @@ nav, nav ul{
 }
 
 nav ul {
-    @include style.interaction();
     justify-content: space-evenly;
-}
-
-nav ul li{
-    @include style.spacings(5,6);
-    font-weight:bold;
-    :hover{
-        font-weight: 100;
+    font-family: var(--font-family-cta);
+    @include style.respond(phone){
+        @include style.flex(column,1);
     }
 }
 
-header .logo{
-    @include style.sizes(100%,null,null,null,null,null);
-    @include style.spacings(5,null);
+nav ul li{
+    @include style.interaction();
+    flex: 1;
+    text-align: center;
+    font-size:var(--font-size-nav);
 }
+
+header .logo{
+    @include style.sizes(100%,auto,140px,140px,200px,null);
+    @include style.spacings(5,null);
+    @include style.interaction();
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+// ** Banner End **
+
+// Landing
+img{
+    @include style.sizes(100px,100px);
+}
+main.landing{
+    @include style.flex();
+}
+
+main.landing section.description{
+
+}
+
+main.landing section.photos{
+    @include style.flex;
+}
+// ** Landing end **

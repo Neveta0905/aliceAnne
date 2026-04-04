@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Poppins:wght@500;700&family=Playfair+Display:wght@600&display=swap");
 :root {
   --mainColor:#DBAD52;
   --secondaryColor:#DBAD52;
@@ -7,11 +8,12 @@
   --secondaryColor:#000000;
 }
 :root {
-  --font-family-main: "blabla";
-  --font-family-headers: "blabla";
-  --font-family-headers2: "blabla";
+  --font-family-main: 'Roboto', sans-serif;
+  --font-family-headers: 'Poppins', sans-serif;
+  --font-family-headers2: 'Playfair', sans-serif;
   --font-family-cta: "blabla";
   --font-size-main:"blbla";
+  --font-size-nav:clamp(1.5rem, 3vw, 2rem);
   --font-size-headers:"blbla";
   --font-size-headers2:"blbla";
   --animation-fast: "to implement";
@@ -19,11 +21,17 @@
   --animation-slow: "to implement";
 }
 
-html, body {
+html, body, app {
   min-height: 100dvh;
   min-width: 100dvw;
   height: 100%;
   width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-family-main);
+}
+
+ul {
+  all: unset;
 }
 
 li {
@@ -34,16 +42,11 @@ header {
   display: flex;
   flex-direction: row;
   flex: 1;
-  height: 200px;
-  min-height: 0;
-  min-width: 0;
-  max-height: 100%;
-  max-width: 100%;
 }
 
 nav {
   display: flex;
-  flex-direction: colomn;
+  flex-direction: column;
   flex: 1;
   margin: auto;
 }
@@ -55,23 +58,67 @@ nav, nav ul {
 }
 
 nav ul {
-  cursor: pointer;
-  animation: 0;
-  hover: 0;
   justify-content: space-evenly;
+  font-family: var(--font-family-cta);
+}
+@media screen and (min-width: 480px) and (max-width: 768px) {
+  nav ul {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
 }
 
 nav ul li {
-  margin: 5px;
-  padding: 6px;
+  cursor: pointer;
+  animation: 0;
+}
+nav ul li:hover {
   font-weight: bold;
 }
-nav ul li :hover {
-  font-weight: 100;
+nav ul li {
+  flex: 1;
+  text-align: center;
+  font-size: var(--font-size-nav);
 }
 
 header .logo {
   height: 100%;
+  width: auto;
+  min-height: 140px;
+  min-width: 140px;
+  max-height: 200px;
   margin: 5px;
   padding: px;
+  cursor: pointer;
+  animation: 0;
+}
+header .logo:hover {
+  font-weight: bold;
+}
+header .logo {
+  display: block;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+img {
+  height: 100px;
+  width: 100px;
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+main.landing {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+main.landing section.photos {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
