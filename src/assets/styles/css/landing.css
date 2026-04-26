@@ -21,12 +21,17 @@
   --animation-slow: "to implement";
 }
 
-html, body, app {
+html, body, #root, .App {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100dvh;
+  width: 100dvw;
   min-height: 100dvh;
   min-width: 100dvw;
-  height: 100%;
-  width: 100%;
-  overflow-x: hidden;
+  max-height: 100dvh;
+  max-width: 100dvw;
+  overflow: hidden;
   font-family: var(--font-family-main);
 }
 
@@ -41,7 +46,7 @@ li {
 header {
   display: flex;
   flex-direction: row;
-  flex: 1;
+  flex: 0;
 }
 
 nav {
@@ -89,7 +94,6 @@ header .logo {
   min-width: 140px;
   max-height: 200px;
   margin: 5px;
-  padding: px;
   cursor: pointer;
   animation: 0;
 }
@@ -102,23 +106,110 @@ header .logo {
   object-fit: cover;
 }
 
-img {
-  height: 100px;
-  width: 100px;
+main {
+  position: relative;
+  min-height: 0;
+}
+@media screen and (min-width: 480px) and (max-width: 768px) {
+  main {
+    text-align: center;
+  }
+}
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+main.landing {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+@media screen and (min-width: 1024px) {
+  main.landing {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media screen and (min-width: 480px) and (max-width: 768px) {
+  main.landing section.photos {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  main.landing section.photos {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+  }
+}
+@media screen and (min-width: 1024px) {
+  main.landing section.photos {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+main.landing section.photos {
   min-height: 0;
   min-width: 0;
   max-height: 100%;
   max-width: 100%;
 }
 
-main.landing {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+main.landing section.photos img {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+  object-fit: cover;
 }
 
-main.landing section.photos {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+main.landing section.photos .arrow {
+  height: 60px;
+  width: 60px;
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
+  z-index: 9999;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 100%;
+  text-align: center;
+  transform: translateY(50%);
+  color: black;
+}
+main.landing section.photos .arrow.left {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+}
+main.landing section.photos .arrow.right {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+}
+@media screen and (min-width: 1024px) {
+  main.landing section.photos .arrow {
+    display: none;
+  }
+}
+
+footer {
+  background-color: black;
+  height: 40px;
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
 }

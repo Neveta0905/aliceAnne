@@ -1,7 +1,7 @@
 @use './style.scss';
 // banner
 header{
-    @include style.flex(row,1);
+    @include style.flex(row,0);
     // @include style.sizes(200px)
 }
 
@@ -31,7 +31,7 @@ nav ul li{
 
 header .logo{
     @include style.sizes(100%,auto,140px,140px,200px,null);
-    @include style.spacings(5,null);
+    @include style.spacings(5px,null);
     @include style.interaction();
     display: block;
     aspect-ratio: 1 / 1;
@@ -41,11 +41,24 @@ header .logo{
 // ** Banner End **
 
 // Landing
-img{
-    @include style.sizes(100px,100px);
+main{
+    position: relative;
+    min-height: 0;
+    @include style.respond(phone){
+        text-align: center
+    }
+    @include style.flex();
 }
 main.landing{
+    max-width: 100%;
     @include style.flex();
+    @include style.respond();
+
+    @include style.respond(desktop){
+        @include style.flex(row);
+        max-width:100%;
+        min-width: 0;
+    }
 }
 
 main.landing section.description{
@@ -53,6 +66,49 @@ main.landing section.description{
 }
 
 main.landing section.photos{
-    @include style.flex;
+    @include style.respond(){
+        @include style.flex(row);
+    }
+    @include style.respond(tablet){
+        @include style.flex(row);
+    }
+    
+    @include style.respond(desktop){
+        @include style.grid();
+    }
+    @include style.sizes();
+}
+
+main.landing section.photos img{
+    @include style.sizes(100%,100%);
+    // @include style.spacings(null,null);
+    flex-shrink: 0;
+    object-fit: cover
+}
+
+main.landing section.photos .arrow{
+    @include style.sizes(60px,60px);
+    z-index: 9999;
+    background-color:rgba(white, $alpha: 0.8);
+    border-radius: 100%;
+    text-align: center;
+    transform: translateY(50%);
+    color: black;
+    
+    &.left{
+        @include style.position(absolute,5px,50%);
+    }
+    &.right{
+        @include style.position(absolute,null,50%,5px)
+    }
+
+    @include style.respond(desktop){
+        display: none;
+    }
+}
+
+footer{
+    background-color: black;
+    @include style.sizes(40px)
 }
 // ** Landing end **

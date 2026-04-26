@@ -15,9 +15,14 @@ $breakpoints: (
 
   // @debug list.index($keys,$device);
   $smallSizeIndex:list.index($keys,$device);
-
-  @media screen and (min-width : list.nth($values,$smallSizeIndex)) and (max-width: list.nth($values,$smallSizeIndex + 1)) {
-    @content;
+  @if $device==desktop{
+    @media screen and (min-width : list.nth($values,$smallSizeIndex)) {
+      @content;
+    }
+  } @else{
+    @media screen and (min-width : list.nth($values,$smallSizeIndex)) and (max-width: list.nth($values,$smallSizeIndex + 1)) {
+      @content;
+    }
   }
 }
 
@@ -52,16 +57,16 @@ $breakpoints: (
 }
 
 @mixin spacings($margins,$padding){
-  margin: $margins + px;
-  padding: $padding + px;
+  margin: $margins;
+  padding: $padding;
 }
 
-@mixin position($pos:"absolute",$l:null,$t:null,$r:null,$b:null){
-  position: $pos;
-  left: $l + px;
-  top: $t + px;
-  right: $r + px;
-  bottom: $b + px;
+@mixin position($pos:absolute,$l:null,$t:null,$r:null,$b:null){
+  position:$pos;
+  left: $l;
+  top: $t;
+  right: $r;
+  bottom: $b;
 }
 
 @mixin sizes($h:null,$w:null,$mh:0,$mw:0,$Mh:100%,$Mw:100%){
@@ -126,12 +131,16 @@ $breakpoints: (
   }
 }
 
+
+@mixin grid(){
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
 html, body,#root,.App{
-  min-height: 100dvh;
-  min-width: 100dvw;
-  height: 100%;
-  width: 100%;
-  overflow-x: hidden;
+  @include flex();
+  @include sizes(100dvh,100dvw,100dvh,100dvw,100dvh,100dvw);
+  overflow: hidden;
   font-family: var(--font-family-main);
 }
 

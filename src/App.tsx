@@ -50,6 +50,7 @@ const LandingPage = ():ReactElement => {
     <>
       <Banner/>
       <Hero/>
+      <Footer/>
     </>
   )
 }
@@ -62,9 +63,11 @@ const Hero = ():ReactElement => {
         <button>Obtenir un devis</button>
       </section>
       <section className='photos'>
-        <img src="images/c1.jpg" alt="" />
-        <img src="images/c2.jpg" alt="" />
-        <img src="images/c3.jpg" alt="" />
+        <img src="a" alt="Photo précédente" className='arrow left' />
+        <img src="a" alt="Photo suivante" className='arrow right' />
+        <img src="images/c1.jpg" alt="hey" />
+        <img src="images/c2.jpg" alt="hey" />
+        <img src="images/c3.jpg" alt="hey" />
       </section>
     </main>
   )
