@@ -27,6 +27,7 @@ nav ul li{
     flex: 1;
     text-align: center;
     font-size:var(--font-size-nav);
+    margin: 3px 0;
 }
 
 header .logo{
@@ -41,18 +42,8 @@ header .logo{
 // ** Banner End **
 
 // Landing
-main{
-    position: relative;
-    min-height: 0;
-    @include style.respond(phone){
-        text-align: center
-    }
-    @include style.flex();
-}
 main.landing{
-    max-width: 100%;
     @include style.flex();
-    @include style.respond();
 
     @include style.respond(desktop){
         @include style.flex(row);
@@ -66,23 +57,14 @@ main.landing section.description{
 }
 
 main.landing section.photos{
-    @include style.respond(){
-        @include style.flex(row);
-    }
-    @include style.respond(tablet){
-        @include style.flex(row);
-    }
-    
-    @include style.respond(desktop){
-        @include style.grid();
-    }
+    margin: 15px 10px;
+    overflow: hidden;
+    position: relative;
     @include style.sizes();
 }
 
 main.landing section.photos img{
     @include style.sizes(100%,100%);
-    // @include style.spacings(null,null);
-    flex-shrink: 0;
     object-fit: cover
 }
 
@@ -91,17 +73,27 @@ main.landing section.photos .arrow{
     z-index: 9999;
     background-color:rgba(white, $alpha: 0.8);
     border-radius: 100%;
-    text-align: center;
-    transform: translateY(50%);
+    transform: translateY(-50%);
     color: black;
-    
+    font-size: 10px;
+ 
     &.left{
-        @include style.position(absolute,5px,50%);
+        @include style.position(absolute,20px,50%);
     }
     &.right{
-        @include style.position(absolute,null,50%,5px)
+        @include style.position(absolute,null,50%,20px)
     }
 
+    @include style.respond(desktop){
+        display: none;
+    }
+
+    // text
+    padding: 5px;
+    text-align: center;
+    align-items: center;
+    overflow: visible;
+    display: flex;
     @include style.respond(desktop){
         display: none;
     }

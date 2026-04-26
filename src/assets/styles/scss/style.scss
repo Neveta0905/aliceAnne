@@ -97,6 +97,12 @@ $breakpoints: (
   flex:$flex
 }
 
+@mixin flexWrap(){
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+}
+
 @mixin display{
 
 }
@@ -131,10 +137,15 @@ $breakpoints: (
   }
 }
 
-
 @mixin grid(){
   display: grid;
   grid-template-columns: 1fr;
+}
+
+@mixin ratio($w, $h) {
+  aspect-ratio: $w / $h;
+  object-fit: cover;
+  width: 100%;
 }
 
 html, body,#root,.App{
@@ -144,10 +155,24 @@ html, body,#root,.App{
   font-family: var(--font-family-main);
 }
 
+main{
+    position: relative;
+    min-height: 0;
+    @include respond(phone){
+        text-align: center
+    }
+    @include flex();
+}
 
 ul{
   all: unset;
 }
 li{
   list-style: none;
+}
+
+img, video, svg {
+  max-width: 100%;
+  height: auto;
+  display: block; /* supprime l'espace sous les img inline */
 }

@@ -35,10 +35,31 @@ html, body, #root, .App {
   font-family: var(--font-family-main);
 }
 
+main {
+  position: relative;
+  min-height: 0;
+}
+@media screen and (min-width: 480px) and (max-width: 768px) {
+  main {
+    text-align: center;
+  }
+}
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 ul {
   all: unset;
 }
 
 li {
   list-style: none;
+}
+
+img, video, svg {
+  max-width: 100%;
+  height: auto;
+  display: block; /* supprime l'espace sous les img inline */
 }
