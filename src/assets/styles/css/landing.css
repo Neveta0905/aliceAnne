@@ -69,12 +69,18 @@ header {
   flex-direction: row;
   flex: 0;
 }
+@media screen and (min-width: 1024px) {
+  header {
+    display: contents;
+  }
+}
 
 nav {
   display: flex;
   flex-direction: column;
   flex: 1;
   margin: auto;
+  grid-area: nav;
 }
 
 nav, nav ul {
@@ -127,20 +133,29 @@ header .logo {
   aspect-ratio: 1/1;
   object-fit: cover;
 }
-
-main.landing {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+@media screen and (min-width: 1024px) {
+  header .logo {
+    grid-area: logo;
+  }
 }
+
+@media screen and (min-width: 1024px) {
+  .App {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 10% 10% 70% 10%;
+    grid-template-areas: "logo  nav    nav    nav" "logo  logo   photos photos" "desc  desc   photos photos" "foot  foot   foot   foot";
+  }
+}
+
 @media screen and (min-width: 1024px) {
   main.landing {
-    display: flex;
-    flex-direction: row;
-    flex: 1;
-    max-width: 100%;
-    min-width: 0;
+    display: contents;
   }
+}
+
+main.landing section.description {
+  grid-area: desc;
 }
 
 main.landing section.photos {
@@ -151,6 +166,11 @@ main.landing section.photos {
   min-width: 0;
   max-height: 100%;
   max-width: 100%;
+}
+@media screen and (min-width: 1024px) {
+  main.landing section.photos {
+    grid-area: photos;
+  }
 }
 
 main.landing section.photos img {
@@ -187,11 +207,6 @@ main.landing section.photos .arrow.right {
   top: 50%;
   right: 20px;
 }
-@media screen and (min-width: 1024px) {
-  main.landing section.photos .arrow {
-    display: none;
-  }
-}
 main.landing section.photos .arrow {
   padding: 5px;
   text-align: center;
@@ -206,10 +221,15 @@ main.landing section.photos .arrow {
 }
 
 footer {
-  background-color: black;
+  background-color: var(--mainColor);
   height: 40px;
   min-height: 0;
   min-width: 0;
   max-height: 100%;
   max-width: 100%;
+}
+@media screen and (min-width: 1024px) {
+  footer {
+    grid-area: foot;
+  }
 }
