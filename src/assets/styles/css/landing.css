@@ -64,6 +64,11 @@ img, video, svg {
   display: block; /* supprime l'espace sous les img inline */
 }
 
+a {
+  all: unset;
+  cursor: pointer;
+}
+
 header {
   display: flex;
   flex-direction: row;
@@ -80,7 +85,6 @@ nav {
   flex-direction: column;
   flex: 1;
   margin: auto;
-  grid-area: nav;
 }
 
 nav, nav ul {
@@ -135,14 +139,16 @@ header .logo {
 }
 @media screen and (min-width: 1024px) {
   header .logo {
-    grid-area: logo;
+    grid-row: "1/4";
+    grid-column: "1/5";
   }
 }
 
 @media screen and (min-width: 1024px) {
   .App {
     display: grid;
-    grid-template-areas: "logo logo nav nav" "logo logo photos photos" "desc desc photos photos" "desc desc photos photos" "foot foot foot foot";
+    grid-template-columns: repeat(16, 1fr);
+    grid-template-columns: repeat(8, 1fr);
   }
 }
 
@@ -150,10 +156,6 @@ header .logo {
   main.landing {
     display: contents;
   }
-}
-
-main.landing section.description {
-  grid-area: desc;
 }
 
 main.landing section.photos {
@@ -167,7 +169,8 @@ main.landing section.photos {
 }
 @media screen and (min-width: 1024px) {
   main.landing section.photos {
-    grid-area: photos;
+    grid-row: "";
+    grid-column: "";
   }
 }
 
@@ -225,9 +228,4 @@ footer {
   min-width: 0;
   max-height: 100%;
   max-width: 100%;
-}
-@media screen and (min-width: 1024px) {
-  footer {
-    grid-area: foot;
-  }
 }

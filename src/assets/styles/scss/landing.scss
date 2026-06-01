@@ -12,7 +12,6 @@ header{
 nav{
     @include style.flex();
     margin: auto;
-    grid-area: nav;
 }
 
 nav, nav ul{
@@ -44,7 +43,7 @@ header .logo{
     object-fit: cover;
 
     @include style.respond(desktop){
-        grid-area: logo;
+        @include style.gridElement("1/4","1/5");
     }
 }
 
@@ -53,13 +52,7 @@ header .logo{
 // Landing
 .App{
     @include style.respond(desktop){
-        display: grid;
-        grid-template-areas: 
-        "logo logo nav nav"
-        "logo logo photos photos"
-        "desc desc photos photos"
-        "desc desc photos photos"
-        "foot foot foot foot";
+        @include style.grid(16,8);
     }
 }
 
@@ -70,7 +63,9 @@ main.landing{
 }
 
 main.landing section.description{
-    grid-area: desc;
+    @include respond(desktop){
+       @include style.gridElement("3","5");
+    }
 }
 
 main.landing section.photos{
@@ -80,7 +75,7 @@ main.landing section.photos{
     @include style.sizes();
 
     @include style.respond(desktop){
-        grid-area: photos;
+        @include style.gridElement("","")
     }
 }
 
@@ -120,7 +115,6 @@ footer{
     background-color: var(--mainColor);
     @include style.sizes(40px);
     @include style.respond(desktop){
-        grid-area: foot;
     }
 }
 // ** Landing end **

@@ -137,11 +137,16 @@ $breakpoints: (
   }
 }
 
-@mixin grid(){
+@mixin grid($rows,$cols){
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat($rows,1fr);
+  grid-template-columns: repeat($cols,1fr);
 }
 
+@mixin gridElement($row,$col){
+  grid-row: $row;
+  grid-column: $col;
+}
 @mixin ratio($w, $h) {
   aspect-ratio: $w / $h;
   object-fit: cover;
@@ -175,4 +180,9 @@ img, video, svg {
   max-width: 100%;
   height: auto;
   display: block; /* supprime l'espace sous les img inline */
+}
+
+a{
+  all: unset;
+  cursor: pointer;
 }

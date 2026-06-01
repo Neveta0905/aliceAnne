@@ -63,3 +63,8 @@ img, video, svg {
   height: auto;
   display: block; /* supprime l'espace sous les img inline */
 }
+
+a {
+  all: unset;
+  cursor: pointer;
+}

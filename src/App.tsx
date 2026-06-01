@@ -2,23 +2,28 @@ import React, { ReactElement } from 'react';
 import './App.css';
 import './assets/styles/css/style.css';
 import './assets/styles/css/landing.css';
+import { BrowserRouter,Route, Routes,NavLink } from 'react-router';
 
-function App() {
-  return (
-    <div className="App">
-      <LandingPage/>
-    </div>
-  );
+const BroswedApp = ():ReactElement => {
+  return(
+    <BrowserRouter>
+      <App/>
+    </BrowserRouter>
+  )
 }
 
+type Link = {to:string,label:string}
+const links:Link[] = [
+  {to:'/',label:"Accueil"},
+  {to:'/album',label:"Réalisation"},
+  {to:'/prestations',label:"Prestations"},
+  {to:'/contact',label:"Contact"},
+]
 const Nav = ():ReactElement =>{
   return(
     <nav>
       <ul>
-        <li>Accueil</li>
-        <li>Réalisation</li>
-        <li>Prestations</li>
-        <li>Contact</li>
+        {links.map(({label,to})=><NavLink to={to}>{label}</NavLink>)}
       </ul>
     </nav>
   )
@@ -26,7 +31,7 @@ const Nav = ():ReactElement =>{
 
 const Logo = ():ReactElement =>{
   return(
-    <img src="logo.jpg" alt="" className='logo' />
+    <img src={"/logo.jpg"} alt="" className='logo' />
   )
 }
 
@@ -99,7 +104,7 @@ const GalleryPage = ():ReactElement => {
   )
 }
 
-const notFoundPage = ():ReactElement => {
+const NotFoundPage = ():ReactElement => {
   return(
   <>
     <Banner/>
@@ -113,7 +118,7 @@ const ContactPage = ():ReactElement => {
   return(
     <>
       <Banner/>
-      <main className='socials'></main>  
+      <main className='socials'>contact</main>  
     </>
   )
 }
@@ -127,4 +132,18 @@ const LegalPage = ():ReactElement => {
   )
 }
 
-export default App;
+function App() {
+  return (
+    <div className="App">
+      <Routes>
+        <Route index element={<LandingPage/>} />
+        <Route path='/apropos' element={<AboutPage/>} />
+        <Route path='/contact' element={<ContactPage/>} />
+        <Route path='/mentionslegales' element={<LegalPage/>} />
+        <Route path='/*' element={<NotFoundPage/>} />
+      </Routes>
+    </div>
+  );
+}
+
+export default BroswedApp;
