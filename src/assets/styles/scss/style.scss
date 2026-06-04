@@ -1,5 +1,6 @@
 @use 'sass:list';
 @use "sass:map";
+@use "sass:string";
 
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Poppins:wght@500;700&family=Playfair+Display:wght@600&display=swap');
 
@@ -139,13 +140,13 @@ $breakpoints: (
 
 @mixin grid($rows,$cols){
   display: grid;
-  grid-template-columns: repeat($rows,1fr);
+  grid-template-rows: repeat($rows,1fr);
   grid-template-columns: repeat($cols,1fr);
 }
 
-@mixin gridElement($row,$col){
-  grid-row: $row;
-  grid-column: $col;
+@mixin gridElement($x,$y){
+  grid-column: string.unquote($x);
+  grid-row: string.unquote($y);
 }
 @mixin ratio($w, $h) {
   aspect-ratio: $w / $h;

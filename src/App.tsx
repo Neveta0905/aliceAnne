@@ -23,7 +23,7 @@ const Nav = ():ReactElement =>{
   return(
     <nav>
       <ul>
-        {links.map(({label,to})=><NavLink to={to}>{label}</NavLink>)}
+        {links.map(({label,to})=><li><NavLink to={to}>{label}</NavLink></li>)}
       </ul>
     </nav>
   )
