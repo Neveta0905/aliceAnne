@@ -1,8 +1,14 @@
-import React, { ReactElement } from 'react';
+import React, { EventHandler, ReactElement, ReactEventHandler,ReactNode,ReactSVGElement } from 'react';
 import './App.css';
 import './assets/styles/css/style.css';
 import './assets/styles/css/landing.css';
-import { BrowserRouter,Route, Routes,NavLink } from 'react-router';
+import { BrowserRouter,Route, Routes,NavLink,useNavigate } from 'react-router';
+
+
+import {ReactComponent as FbLogo} from './assets/icons/fb.svg'
+import {ReactComponent as InstaLogo} from './assets/icons/insta.svg'
+import {ReactComponent as phone} from './assets/icons/phone.svg'
+import {ReactComponent as envelope} from './assets/icons/envelope.svg'
 
 const BroswedApp = ():ReactElement => {
   return(
@@ -12,26 +18,27 @@ const BroswedApp = ():ReactElement => {
   )
 }
 
-type Link = {to:string,label:string}
+type Link = {to:string,label:string,page:string}
 const links:Link[] = [
-  {to:'/',label:"Accueil"},
-  {to:'/album',label:"Réalisation"},
-  {to:'/prestations',label:"Prestations"},
-  {to:'/contact',label:"Contact"},
+  {to:'/',label:"Accueil",page:"landing"},
+  {to:'/galerie',label:"Réalisations",page:"landing"},
+  {to:'/about',label:"A propos",page:"landing"},
+  {to:'/contact',label:"Contact",page:"landing"},
 ]
 const Nav = ():ReactElement =>{
   return(
     <nav>
       <ul>
-        {links.map(({label,to})=><li><NavLink to={to}>{label}</NavLink></li>)}
+        {links.map(({label,to},index)=><li key={"link " + index}><NavLink to={to}>{label}</NavLink></li>)}
       </ul>
     </nav>
   )
 }
 
 const Logo = ():ReactElement =>{
+  const nav = useNavigate()
   return(
-    <img src={"/logo.jpg"} alt="" className='logo' />
+      <img src={"/logo.jpg"} alt="L'atelier déco d'Alice" className='logo' onClick={()=>nav('/')}/>
   )
 }
 
@@ -60,19 +67,20 @@ const LandingPage = ():ReactElement => {
   )
 }
 const Hero = ():ReactElement => {
+  const nav:Function = useNavigate()
   return (
     <main className='landing'>
       <section className='description'>
         <h1>L'Atelier déco d'Alice</h1>
-        <p>Spécialisée dans la décoration d’intérieur, je vous accompagne dans tous vos projets d’aménagement sur le dunkerquois mais également à distance partout ailleurs.</p>
-        <button>Obtenir un devis</button>
+        <p>Des création bois sur-meure et à la demande.</p>
+        <button onClick={()=>nav('/galerie')}>Voir la galerie</button>
       </section>
       <section className='photos'>
-        <img src="a" alt="Photo précédente" className='arrow left' />
-        <img src="a" alt="Photo suivante" className='arrow right' />
-        <img src="images/c1.jpg" alt="hey" />
-        <img src="images/c2.jpg" alt="hey" />
-        <img src="images/c3.jpg" alt="hey" />
+        <img src="images/arrow.png" alt="Photo précédente" className='arrow left' />
+        <img src="images/arrow.png" alt="Photo suivante" className='arrow right' />
+        <img src="images/bonheur.jpg" alt="leonie" />
+        <img src="images/lapin.jpg" alt="Lapin" />
+        <img src="images/oies.jpg" alt="oie" />
       </section>
     </main>
   )
@@ -114,11 +122,40 @@ const NotFoundPage = ():ReactElement => {
   </>)
 }
 
+type contactProps = {link:string,icon:string|ReactNode,children:string,blank?:boolean}
+const ContactMethod = ({link,icon,children,blank}:contactProps) => {
+  return(
+    <li>
+      <a href={link} {...(blank && {target:'_blank',rel:'noopener noreferrer'})}>
+        {typeof icon === "string" ? <img src={link} /> : "o"} {children}
+      </a>
+    </li>
+  )
+}
 const ContactPage = ():ReactElement => {
   return(
     <>
       <Banner/>
-      <main className='socials'>contact</main>  
+      <main className='socials'>
+        <div className="socials">
+          <h1>Contactez moi</h1>
+          <ul className="socials">
+            <ContactMethod icon="/fb.svg" link='https://www.facebook.com/profile.php?id=61568411264780' key={"test"} >Salut</ContactMethod>
+            <li><a href={"tel:+33620785024"}>06 20 78 50 24</a></li>
+            <li><a href={"mailto:LatelierDecoDalice@outlook.fr"}>LatelierDecoDalice@outlook.fr</a></li>
+            <li><a href='https://www.facebook.com/profile.php?id=61568411264780' target='_blank' rel="noopener noreferrer"><FbLogo/>L'atelier déco d'Alice</a></li>
+            <li><a href='https://www.facebook.com/profile.php?id=61568411264780' target='_blank' rel="noopener noreferrer"><InstaLogo/>latelierdecodalice</a></li>
+          </ul>  
+        </div>
+        <form action="">
+          <input type="text" placeholder='Nom' />
+          <input type="text" placeholder='adresse' />
+          <input type="text" placeholder='Mail' />
+          <input type="text" placeholder='telephone' />
+          <input type="text" placeholder='Votre demande' />
+          <input type="text" placeholder='Une image pour illuster ?' />
+        </form>
+      </main>  
     </>
   )
 }
@@ -137,8 +174,9 @@ function App() {
     <div className="App">
       <Routes>
         <Route index element={<LandingPage/>} />
-        <Route path='/apropos' element={<AboutPage/>} />
+        <Route path='/about' element={<AboutPage/>} />
         <Route path='/contact' element={<ContactPage/>} />
+        <Route path='/galerie' element={<GalleryPage/>} />
         <Route path='/mentionslegales' element={<LegalPage/>} />
         <Route path='/*' element={<NotFoundPage/>} />
       </Routes>

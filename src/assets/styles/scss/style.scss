@@ -138,10 +138,11 @@ $breakpoints: (
   }
 }
 
-@mixin grid($rows,$cols){
+@mixin grid($rows,$cols,$gap){
   display: grid;
   grid-template-rows: repeat($rows,1fr);
   grid-template-columns: repeat($cols,1fr);
+  gap: $gap;
 }
 
 @mixin gridElement($x,$y){
@@ -154,11 +155,14 @@ $breakpoints: (
   width: 100%;
 }
 
+*{
+  font-family: var(--font-family-main);
+}
+
 html, body,#root,.App{
   @include flex();
   @include sizes(100dvh,100dvw,100dvh,100dvw,100dvh,100dvw);
   overflow: hidden;
-  font-family: var(--font-family-main);
 }
 
 main{
